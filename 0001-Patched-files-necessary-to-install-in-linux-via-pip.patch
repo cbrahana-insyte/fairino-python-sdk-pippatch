@@ -1,0 +1,41 @@
+From 5d5f95c5a8ce48951f8043528b7cf46a44caa88b Mon Sep 17 00:00:00 2001
+From: Collin Brahana <collinbrahana@insyte.bio>
+Date: Thu, 19 Mar 2026 16:23:40 +0000
+Subject: [PATCH] Patched files necessary to install in linux via pip
+
+---
+ linux/fairino/pyproject.toml | 8 ++++++++
+ linux/fairino/setup.py       | 4 ++--
+ 2 files changed, 10 insertions(+), 2 deletions(-)
+ create mode 100644 linux/fairino/pyproject.toml
+
+diff --git a/linux/fairino/pyproject.toml b/linux/fairino/pyproject.toml
+new file mode 100644
+index 0000000..4a43c63
+--- /dev/null
++++ b/linux/fairino/pyproject.toml
+@@ -0,0 +1,8 @@
++[build-system]
++requires = ["setuptools>=68", "cython"]
++#build-backend = "setuptools.backends.legacy:build"
++build-backent = "setuptools.build_meta"
++
++[project]
++name = "fairino"
++version = "2.1.4"
+diff --git a/linux/fairino/setup.py b/linux/fairino/setup.py
+index 9fbfd91..12a9da3 100644
+--- a/linux/fairino/setup.py
++++ b/linux/fairino/setup.py
+@@ -2,7 +2,7 @@
+ # python3 setup.py build_ext --inplace
+ # python setup.py build_ext --inplace                   (python3.12之前的使用)
+ # python setup.py build_ext --inplace  --compiler=msvc  (python3.12使用)
+-from distutils.core import setup                   #  (python3.12之前的使用)
+-# from setuptools import setup                         #  (python3.12使用)
++#from distutils.core import setup                   #  (python3.12之前的使用)
++from setuptools import setup                         #  (python3.12使用)
+ from Cython.Build import cythonize
+ setup(name='Robot', ext_modules=cythonize('Robot.py'))
+--
+2.43.0
